@@ -33,8 +33,8 @@ L.BIND_GEAR = "Pole on / weapons back"
 L.ARROW_UP = "Key: arrow up (while the pole is in your hands)"
 L.ARROW_RIGHT = "Key: arrow right (while the pole is in your hands)"
 L.ARROW_LEFT = "Key: arrow left (while the pole is in your hands)"
-L.ARROW_DOWN = "Key: arrow down (while the pole is in your hands)"
-L.ARROW_KEYS = "Arrow keys while the pole is in your hands: up cast, right lure, left catches, down weapons (no walking with the arrows then)"
+L.ARROW_DOWN = "Reel in: arrow down (while the pole is in your hands)"
+L.ARROW_KEYS = "Arrow keys while the pole is in your hands: up cast, right lure, left catches, down reel in (no walking with the arrows then)"
 L.MINIMAP_DRAG_TIP = "Right button or Shift + left button held: move this button anywhere."
 
 -- Catch list

@@ -95,6 +95,12 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   - ✅ VERIFIED 2026-11-21
   - Owner: auf der Testseite mit „Geht“ bestätigt.
 
+- [ ] PT-FISH-020 Pfeil runter holt ein (Owner 2026-11-25): Angel anlegen, auswerfen (Pfeil hoch), warten bis der
+  Schwimmer platscht, Pfeil runter drücken → der Fisch wird eingeholt. Die Zeile unter dem Wurfbalken sagt
+  „Einholen: Pfeil runter drücken …“. Waffen zurück geht jetzt über den Knopf „Waffen“ oder das Minimap-Symbol;
+  danach bewegt Pfeil runter wieder die Figur.
+  - MANUAL TEST REQUIRED
+
 - [x] PT-FISH-012 Fisch fangen → „Fänge“ zeigt ihn mit Anzahl; mehr fangen → Zahl steigt, meiste oben; bleibt nach
   `/reload`; volle Tasche (Fisch bleibt liegen) zählt nicht
   - ✅ VERIFIED 2026-11-21

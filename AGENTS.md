@@ -15,7 +15,7 @@ Addon facts: `../../PaTiAdmin/docs/ARCHITECTURE.md` · open issues: `../../PaTiA
   `/use item:<lure>` + `/use 16`), `PaTiFishGear` (macro `/equip` the pole, or the saved weapons back).
 - Arrow keys (owner-approved 2026-11-20, exception to the "never bind keys" rule): while the pole is in the hand,
   `SetOverrideBindingClick` on the bar binds Up = `PaTiFishCast`, Right = `PaTiFishLure`, Left =
-  `PaTiFishCatchesButton`, Down = `PaTiFishGear`. Override bindings only (never saved, no SaveBindings), set and
+  `PaTiFishCatchesButton`; `SetOverrideBinding` binds Down = `INTERACTTARGET` (reel in, owner 2026-11-25). Override bindings only (never saved, no SaveBindings), set and
   cleared out of combat, cleared when the pole leaves the hand, the bar is hidden or the setting is off.
 - PaTiAlerts (owner 2026-11-21): the cast-ending alarm (same moment and setting as the flashing frame) is sent as
   one WARNING row via `PaTiAlertsAPI.Sync("PaTiFish", list)` — only if PaTiAlerts exists (PaTiAdmin AGENTS.md §3),

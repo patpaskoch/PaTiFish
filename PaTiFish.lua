@@ -260,7 +260,8 @@ local TEST = { skill = { rank = 75, modifier = 25, max = 150 }, lure = 510, cast
 
 -- Arrow keys in fishing mode (owner-approved 2026-11-20, AGENTS.md): temporary override bindings owned by the bar —
 -- never saved, cleared as soon as the pole leaves the hand, the player hides the bar or turns the setting off.
--- Up = cast, right = lure, left = catches, down = weapons back. Out of combat only (bindings are protected).
+-- Up = cast, right = lure, left = catches, down = reel in (Interact with Target, owner 2026-11-25).
+-- Out of combat only (bindings are protected).
 local arrowsSet = "" -- the bindings set now, as one string (only re-bound when it changes)
 applyArrowKeys = function(mainIsPole)
     if InCombatLockdown() or not SetOverrideBindingClick then return end
@@ -272,7 +273,10 @@ applyArrowKeys = function(mainIsPole)
     local signature = table.concat(keys, ",")
     if signature == arrowsSet then return end
     ClearOverrideBindings(window)
-    for key, button in pairs(bindings) do SetOverrideBindingClick(window, false, key, button) end
+    for key, button in pairs(bindings) do
+        if Logic.ARROW_COMMANDS[button] then SetOverrideBinding(window, false, key, button)
+        else SetOverrideBindingClick(window, false, key, button) end
+    end
     arrowsSet = signature
     overridesActive = signature ~= ""
 end
@@ -332,6 +336,9 @@ local function paintTexts()
         lureText:SetTextColor(UI.Color("TextMuted"))
     end
     local key = interactKey()
+    if not key and DB and Logic.ArrowKeysOn(DB, current.mainIsPole, testMode, hiddenByPlayer) then
+        key = GetBindingText and GetBindingText("DOWN") or "DOWN"
+    end
     if not key then hint:SetText(L.REEL_NO_KEY)
     elseif not softInteractOn() then hint:SetText(L.REEL_SOFT_OFF:format(key))
     else hint:SetText(L.REEL_KEY:format(key)) end
@@ -651,7 +658,7 @@ local function keyLine(key)
     end
     return L["ARROW_" .. key]
 end
-UI.SetTooltip(cast, function() return { L.CAST, L.CAST_TIP, keyLine("UP") } end)
+UI.SetTooltip(cast, function() return { L.CAST, L.CAST_TIP, keyLine("UP"), keyLine("DOWN") } end)
 UI.SetTooltip(lure, function()
     if not bestLure then return { L.APPLY_LURE, L.APPLY_LURE_NONE, keyLine("RIGHT") } end
     return { L.APPLY_LURE, L.APPLY_LURE_TIP:format(bestLure.bonus), keyLine("RIGHT") }
@@ -663,11 +670,7 @@ local function gearTooltip()
     if readGear().mainIsPole then return { L.EQUIP_WEAPONS, L.NO_WEAPONS_TIP } end
     return { L.EQUIP_POLE, L.GEAR_NONE_TIP }
 end
-UI.SetTooltip(gear, function()
-    local lines = gearTooltip()
-    lines[#lines + 1] = keyLine("DOWN")
-    return lines
-end)
+UI.SetTooltip(gear, gearTooltip)
 UI.SetTooltip(minimapButton, function()
     local lines = gearTooltip()
     lines[1] = "PaTiFish: " .. lines[1]

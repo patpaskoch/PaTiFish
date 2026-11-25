@@ -70,7 +70,9 @@ describe("Catch list and arrow keys (owner 2026-11-20)", function()
         db.arrowKeys = false
         assert.is_false(Logic.ArrowKeysOn(db, true, false, false))
         assert.same({ UP = "PaTiFishCast", RIGHT = "PaTiFishLure", LEFT = "PaTiFishCatchesButton",
-            DOWN = "PaTiFishGear" }, Logic.ARROW_KEYS)
+            DOWN = "INTERACTTARGET" }, Logic.ARROW_KEYS)
+        assert.is_true(Logic.ARROW_COMMANDS[Logic.ARROW_KEYS.DOWN]) -- a binding command, not a button click
+        assert.is_nil(Logic.ARROW_COMMANDS[Logic.ARROW_KEYS.UP])
     end)
 end)
 

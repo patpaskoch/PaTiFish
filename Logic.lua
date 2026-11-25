@@ -37,9 +37,11 @@ Logic.SOUND_BOOST = { Sound_SFXVolume = "1", Sound_MusicVolume = "0", Sound_Ambi
 
 -- The catch list at the left screen edge, a little above the middle.
 Logic.CATCH_X, Logic.CATCH_Y = 20, 120
--- Arrow keys while the pole is in the hand (owner 2026-11-20): key → global button name it clicks.
+-- Arrow keys while the pole is in the hand (owner 2026-11-20): key → global button name it clicks, or a WoW binding
+-- command (Logic.ARROW_COMMANDS). Down reels in = "Interact with Target" (owner 2026-11-25, was weapons back).
 Logic.ARROW_KEYS = { UP = "PaTiFishCast", RIGHT = "PaTiFishLure", LEFT = "PaTiFishCatchesButton",
-    DOWN = "PaTiFishGear" }
+    DOWN = "INTERACTTARGET" }
+Logic.ARROW_COMMANDS = { INTERACTTARGET = true }
 
 -- Position (point, relativePoint, x, y) is written by the PaTiShared window, not listed here.
 Logic.DEFAULTS = {
@@ -276,8 +278,8 @@ function Logic.AngleTo(dx, dy)
     return angle
 end
 
--- The arrow bindings to set: Logic.ARROW_KEYS without the keys the player bound to something PaTiFish must not cover
--- (owner 2026-11-20: "Interact with Target" on arrow down — that key reels in, it is never taken).
+-- The arrow bindings to set: Logic.ARROW_KEYS without the keys the player already bound to "Interact with Target"
+-- (owner 2026-11-20: such a key reels in already, it is never taken).
 function Logic.ArrowBindings(reserved)
     local keep = {}
     for _, key in ipairs(reserved or {}) do if type(key) == "string" then keep[key:upper()] = true end end
