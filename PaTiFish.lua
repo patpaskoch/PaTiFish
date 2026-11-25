@@ -138,9 +138,9 @@ end
 
 -- Window ---------------------------------------------------------------------------------------------------------
 
-local WIDTH, PAD, GAP, LINE = 230, UI.Spacing.MD, UI.Spacing.SM, 16
+local WIDTH, PAD, GAP, LINE = 250, UI.Spacing.MD, UI.Spacing.SM, 16
 local BAR = 8
-local HALF = (WIDTH - 2 * PAD - GAP) / 2
+local THIRD = (WIDTH - 2 * PAD - 2 * GAP) / 3
 local ARROW = 12
 local window = UI.CreateWindow("PaTiFishFrame", "PaTiFish", WIDTH, 120)
 local content = CreateFrame("Frame", nil, window)
@@ -194,37 +194,42 @@ local function arrowIcon(parent, direction)
     return icon
 end
 
--- A bar button with its arrow at the left (or right) edge; the label makes room for it.
-local function arrowButton(button, direction, side)
+-- A bar button with its arrow right in front of the name (owner 2026-11-25); arrow and name are centred together.
+local arrowButtons = {}
+local function arrowButton(button, direction)
     local icon = arrowIcon(button, direction)
+    button.arrow = icon
     function button:LayoutLabel(dx, dy)
-        local left = UI.Spacing.MD + (side == "LEFT" and ARROW + UI.Spacing.SM or 0)
-        local right = UI.Spacing.MD + (side == "RIGHT" and ARROW + UI.Spacing.SM or 0)
+        local shift = icon:IsShown() and (ARROW + UI.Spacing.SM) / 2 or 0
         self.label:ClearAllPoints()
-        self.label:SetPoint("LEFT", left + dx, dy)
-        self.label:SetPoint("RIGHT", -right + dx, dy)
+        self.label:SetPoint("CENTER", shift + dx, dy)
         icon:ClearAllPoints()
-        if side == "LEFT" then icon:SetPoint("LEFT", UI.Spacing.MD + dx, dy)
-        else icon:SetPoint("RIGHT", -UI.Spacing.MD + dx, dy) end
+        icon:SetPoint("RIGHT", self.label, "LEFT", -UI.Spacing.SM, 0)
     end
     button:LayoutLabel(0, 0)
+    arrowButtons[#arrowButtons + 1] = button
 end
 
 local cast = secureButton("PaTiFishCast", "CAST", WIDTH - 2 * PAD)
 cast:SetPoint("TOPLEFT", PAD, -top)
 cast:SetAttribute("type", "spell")
-arrowButton(cast, "UP", "LEFT")
+arrowButton(cast, "UP")
 top = top + UI.Sizes.ButtonHeight + GAP
 
--- Second row as the arrows lie: weapons back at the left (arrow left), lure at the right (arrow right).
-local gear = secureButton("PaTiFishGear", "EQUIP_WEAPONS", HALF)
+-- Three buttons below, as the arrow keys lie (owner 2026-11-25): weapons left, reel in down, lure right.
+local gear = secureButton("PaTiFishGear", "EQUIP_WEAPONS", THIRD)
 gear:SetPoint("TOPLEFT", PAD, -top)
 gear:SetAttribute("type", "macro")
-arrowButton(gear, "LEFT", "LEFT")
-local lure = secureButton("PaTiFishLure", "APPLY_LURE", HALF)
-lure:SetPoint("TOPLEFT", PAD + HALF + GAP, -top)
+arrowButton(gear, "LEFT")
+-- Reel in: WoW lets no addon button interact with the bobber, so this one only shows the key (tooltip); a click
+-- does nothing. Arrow down / the Interact key reels in.
+local reel = UI.CreateButton(content, "REEL", THIRD)
+reel:SetPoint("TOPLEFT", PAD + THIRD + GAP, -top)
+arrowButton(reel, "DOWN")
+local lure = secureButton("PaTiFishLure", "APPLY_LURE", THIRD)
+lure:SetPoint("TOPLEFT", PAD + 2 * (THIRD + GAP), -top)
 lure:SetAttribute("type", "macro")
-arrowButton(lure, "RIGHT", "RIGHT")
+arrowButton(lure, "RIGHT")
 top = top + UI.Sizes.ButtonHeight + GAP
 
 -- Minimap button (owner 2026-11-20): one click puts the pole on, the next one the weapons from before back on.
@@ -251,17 +256,6 @@ minimapBorder:SetPoint("TOPLEFT")
 minimapBorder:SetTexture([[Interface\Minimap\MiniMap-TrackingBorder]])
 
 local hint = textLine(top, UI.Fonts.Muted)
--- Reel in has no button (WoW lets no addon button interact): its arrow stands in front of the hint.
-local reelArrow = arrowIcon(content, "DOWN")
-reelArrow:SetPoint("TOPLEFT", PAD, -top - 1)
-local hintTop = top
-local function placeHint(withArrow)
-    reelArrow:SetShown(withArrow)
-    local indent = withArrow and ARROW + UI.Spacing.SM or 0
-    hint:ClearAllPoints()
-    hint:SetPoint("TOPLEFT", PAD + indent, -hintTop)
-    hint:SetWidth(WIDTH - 2 * PAD - indent)
-end
 local HINT_LINES = 2
 local CONTENT_HEIGHT = top + HINT_LINES * LINE
 
@@ -373,12 +367,12 @@ local function paintTexts()
         lureText:SetTextColor(UI.Color("TextMuted"))
     end
     for _, icon in ipairs(arrows) do icon:SetShown(DB.arrowKeys) end
+    for _, button in ipairs(arrowButtons) do button:LayoutLabel(0, 0) end
     local key = interactKey()
     -- Test mode shows the arrows as they would be while fishing (no keys are bound then).
     local arrowsOn = Logic.ArrowKeysOn(DB, current.mainIsPole, testMode, hiddenByPlayer)
         or (testMode and DB.arrowKeys)
     if not key and arrowsOn then key = GetBindingText and GetBindingText("DOWN") or "DOWN" end
-    placeHint(arrowsOn)
     if not key then hint:SetText(L.REEL_NO_KEY)
     elseif not softInteractOn() then hint:SetText(L.REEL_SOFT_OFF:format(key))
     else hint:SetText(L.REEL_KEY:format(key)) end
@@ -709,7 +703,8 @@ local function keyLine(key)
     end
     return L["ARROW_" .. key]
 end
-UI.SetTooltip(cast, function() return { L.CAST, L.CAST_TIP, keyLine("UP"), keyLine("DOWN") } end)
+UI.SetTooltip(cast, function() return { L.CAST, L.CAST_TIP, keyLine("UP") } end)
+UI.SetTooltip(reel, function() return { L.REEL, L.REEL_TIP, keyLine("DOWN") } end)
 UI.SetTooltip(lure, function()
     if not bestLure then return { L.APPLY_LURE, L.APPLY_LURE_NONE, keyLine("RIGHT") } end
     return { L.APPLY_LURE, L.APPLY_LURE_TIP:format(bestLure.bonus), keyLine("RIGHT") }

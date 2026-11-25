@@ -17,6 +17,8 @@ L.REEL_SOFT_OFF = "Key %s: turn on \"Soft interact\" in the settings so it finds
 
 -- Buttons
 L.CAST = "Cast"
+L.REEL = "Reel in"
+L.REEL_TIP = "When the bobber splashes: press arrow down (or your Interact key). A click here does nothing – WoW lets no addon button click the bobber."
 L.CAST_TIP = "Casts Fishing. Catching stays yours: click the bobber or press your Interact key."
 L.APPLY_LURE = "Lure"
 L.APPLY_LURE_TIP = "Puts your best lure (+%d) on the fishing pole."

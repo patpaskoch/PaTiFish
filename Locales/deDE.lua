@@ -17,6 +17,8 @@ L.REEL_SOFT_OFF = "Taste %s: in den Einstellungen „Weiches Interagieren“ ein
 
 -- Buttons
 L.CAST = "Auswerfen"
+L.REEL = "Einholen"
+L.REEL_TIP = "Wenn der Schwimmer platscht: Pfeil runter (oder deine Interagieren-Taste) drücken. Ein Klick hier tut nichts – WoW lässt keinen Addon-Knopf den Schwimmer anklicken."
 L.CAST_TIP = "Wirft die Angel aus. Einholen machst du selbst: Schwimmer anklicken oder Interagieren-Taste drücken."
 L.APPLY_LURE = "Köder"
 L.APPLY_LURE_TIP = "Legt deinen besten Köder (+%d) an die Angel."

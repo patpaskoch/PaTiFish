@@ -8,15 +8,17 @@ Format: `## [Unreleased]` / `## [x.y.z] - YYYY-MM-DD` with Added, Changed, Fixed
 - Minimap button (drag it anywhere with the right mouse button, or Shift + left button, held): one click puts the fishing pole on (the weapons in your hands are remembered), the next one puts
   those weapons back on. Bar button "Weapons" does the same back.
 - Bar (bottom centre, movable, shown while the pole is in your hands): fishing skill, lure time left, a cast bar,
-  buttons Cast, Lure (your best lure onto the pole), Catches and Weapons. Key bindings for Cast, Lure and the
+  buttons Cast, Weapons, Reel in and Lure (your best lure onto the pole). Key bindings for Cast, Lure and the
   minimap button (Key Bindings > PaTiFish).
 - Catch list: everything you fished so far with its count (kept per character). Its own window at the left screen
-  edge (movable), open by default while the bar shows; "Catches" or its red circle closes it.
-- Arrow keys while the pole is in your hands (setting, default on): up = cast, right = lure, left = catches,
-  down = reel in ("Interact with Target"), left = weapons back (owner 2026-11-25). Each bar button shows its arrow;
-  the reel-in arrow stands before the hint line. No "Catches" button any more: the list opens with the bar, and the
-  ••• menu "Catches" or `/pfish catches` shows/hides it. Temporary bindings only, gone when the weapons are back; walking with the arrows is not
-  possible meanwhile. An arrow key the player bound to "Interact with Target" stays free (it reels in).
+  edge (movable), open by default while the bar shows; its red circle, the ••• menu "Catches" or `/pfish catches`
+  hides it.
+- Arrow keys while the pole is in your hands (setting, default on): up = cast, right = lure, down = reel in
+  ("Interact with Target"), left = weapons back (owner 2026-11-25). Temporary bindings only, gone when the weapons
+  are back; walking with the arrows is not possible meanwhile. An arrow key the player bound to "Interact with
+  Target" stays free (it reels in).
+- Bar layout (owner 2026-11-25): "Cast" on top, below three buttons as the keys lie: Weapons ←, Reel in ↓ (shows the
+  key only, a click does nothing), Lure →; each arrow right in front of its name. No "Catches" button any more.
 - Louder splash while fishing: effects 100 %, music and ambience off; your volumes come back 15 s after the last cast
   (and on the next login if the game closed while fishing).
 - The frame flashes in the last 3 seconds of a cast. Hint for WoW's "Interact with Target" key; setting for "Soft
