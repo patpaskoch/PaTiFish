@@ -38,9 +38,9 @@ Logic.SOUND_BOOST = { Sound_SFXVolume = "1", Sound_MusicVolume = "0", Sound_Ambi
 -- The catch list at the left screen edge, a little above the middle.
 Logic.CATCH_X, Logic.CATCH_Y = 20, 120
 -- Arrow keys while the pole is in the hand (owner 2026-11-20): key → global button name it clicks, or a WoW binding
--- command (Logic.ARROW_COMMANDS). Down reels in = "Interact with Target" (owner 2026-11-25, was weapons back).
-Logic.ARROW_KEYS = { UP = "PaTiFishCast", RIGHT = "PaTiFishLure", LEFT = "PaTiFishCatchesButton",
-    DOWN = "INTERACTTARGET" }
+-- command (Logic.ARROW_COMMANDS). Owner 2026-11-25: up cast, right lure, down reel in ("Interact with Target"),
+-- left weapons back (the Catches button is gone).
+Logic.ARROW_KEYS = { UP = "PaTiFishCast", RIGHT = "PaTiFishLure", LEFT = "PaTiFishGear", DOWN = "INTERACTTARGET" }
 Logic.ARROW_COMMANDS = { INTERACTTARGET = true }
 
 -- Position (point, relativePoint, x, y) is written by the PaTiShared window, not listed here.

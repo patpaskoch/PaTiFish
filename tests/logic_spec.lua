@@ -54,7 +54,7 @@ describe("Catch list and arrow keys (owner 2026-11-20)", function()
 
     it("an arrow key bound to Interact with Target stays the player's (owner 2026-11-20)", function()
         local Logic = load()
-        assert.same({ UP = "PaTiFishCast", RIGHT = "PaTiFishLure", LEFT = "PaTiFishCatchesButton" },
+        assert.same({ UP = "PaTiFishCast", RIGHT = "PaTiFishLure", LEFT = "PaTiFishGear" },
             Logic.ArrowBindings({ "DOWN" }))
         assert.same(Logic.ARROW_KEYS, Logic.ArrowBindings({ "F", "SHIFT-F" }))
         assert.same(Logic.ARROW_KEYS, Logic.ArrowBindings(nil))
@@ -79,7 +79,7 @@ describe("Catch list and arrow keys (owner 2026-11-20)", function()
         assert.is_false(Logic.ArrowKeysOn(db, true, false, true))
         db.arrowKeys = false
         assert.is_false(Logic.ArrowKeysOn(db, true, false, false))
-        assert.same({ UP = "PaTiFishCast", RIGHT = "PaTiFishLure", LEFT = "PaTiFishCatchesButton",
+        assert.same({ UP = "PaTiFishCast", RIGHT = "PaTiFishLure", LEFT = "PaTiFishGear",
             DOWN = "INTERACTTARGET" }, Logic.ARROW_KEYS)
         assert.is_true(Logic.ARROW_COMMANDS[Logic.ARROW_KEYS.DOWN]) -- a binding command, not a button click
         assert.is_nil(Logic.ARROW_COMMANDS[Logic.ARROW_KEYS.UP])

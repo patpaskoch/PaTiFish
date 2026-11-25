@@ -140,7 +140,8 @@ end
 
 local WIDTH, PAD, GAP, LINE = 230, UI.Spacing.MD, UI.Spacing.SM, 16
 local BAR = 8
-local THIRD = (WIDTH - 2 * PAD - 2 * GAP) / 3
+local HALF = (WIDTH - 2 * PAD - GAP) / 2
+local ARROW = 12
 local window = UI.CreateWindow("PaTiFishFrame", "PaTiFish", WIDTH, 120)
 local content = CreateFrame("Frame", nil, window)
 content:SetPoint("TOPLEFT", 0, -UI.Sizes.HeaderHeight)
@@ -179,25 +180,51 @@ local function secureButton(name, labelKey, width)
     return button
 end
 
+-- Arrow icons (owner 2026-11-25): which arrow key does what, shown while the arrow-key setting is on. One arrow
+-- texture (points right) turned per direction; without SetRotation (old clients) it stays a right arrow.
+local ARROW_TEXTURE = [[Interface\ChatFrame\ChatFrameExpandArrow]]
+local ARROW_TURN = { RIGHT = 0, UP = 90, LEFT = 180, DOWN = 270 }
+local arrows = {}
+local function arrowIcon(parent, direction)
+    local icon = parent:CreateTexture(nil, "OVERLAY")
+    icon:SetSize(ARROW, ARROW)
+    icon:SetTexture(ARROW_TEXTURE)
+    if icon.SetRotation then icon:SetRotation(math.rad(ARROW_TURN[direction])) end
+    arrows[#arrows + 1] = icon
+    return icon
+end
+
+-- A bar button with its arrow at the left (or right) edge; the label makes room for it.
+local function arrowButton(button, direction, side)
+    local icon = arrowIcon(button, direction)
+    function button:LayoutLabel(dx, dy)
+        local left = UI.Spacing.MD + (side == "LEFT" and ARROW + UI.Spacing.SM or 0)
+        local right = UI.Spacing.MD + (side == "RIGHT" and ARROW + UI.Spacing.SM or 0)
+        self.label:ClearAllPoints()
+        self.label:SetPoint("LEFT", left + dx, dy)
+        self.label:SetPoint("RIGHT", -right + dx, dy)
+        icon:ClearAllPoints()
+        if side == "LEFT" then icon:SetPoint("LEFT", UI.Spacing.MD + dx, dy)
+        else icon:SetPoint("RIGHT", -UI.Spacing.MD + dx, dy) end
+    end
+    button:LayoutLabel(0, 0)
+end
+
 local cast = secureButton("PaTiFishCast", "CAST", WIDTH - 2 * PAD)
 cast:SetPoint("TOPLEFT", PAD, -top)
 cast:SetAttribute("type", "spell")
+arrowButton(cast, "UP", "LEFT")
 top = top + UI.Sizes.ButtonHeight + GAP
 
-local lure = secureButton("PaTiFishLure", "APPLY_LURE", THIRD)
-lure:SetPoint("TOPLEFT", PAD, -top)
-lure:SetAttribute("type", "macro")
-local catchesButton = UI.CreateButton(content, "CATCHES", THIRD, function()
-    if not DB then return end
-    DB.showCatches = not DB.showCatches
-    Catches.Show(DB.showCatches, testMode)
-end)
--- A global name: the LEFT arrow key clicks it in fishing mode (SetOverrideBindingClick needs one).
-G.PaTiFishCatchesButton = catchesButton
-catchesButton:SetPoint("TOPLEFT", PAD + THIRD + GAP, -top)
-local gear = secureButton("PaTiFishGear", "EQUIP_WEAPONS", THIRD)
-gear:SetPoint("TOPLEFT", PAD + 2 * (THIRD + GAP), -top)
+-- Second row as the arrows lie: weapons back at the left (arrow left), lure at the right (arrow right).
+local gear = secureButton("PaTiFishGear", "EQUIP_WEAPONS", HALF)
+gear:SetPoint("TOPLEFT", PAD, -top)
 gear:SetAttribute("type", "macro")
+arrowButton(gear, "LEFT", "LEFT")
+local lure = secureButton("PaTiFishLure", "APPLY_LURE", HALF)
+lure:SetPoint("TOPLEFT", PAD + HALF + GAP, -top)
+lure:SetAttribute("type", "macro")
+arrowButton(lure, "RIGHT", "RIGHT")
 top = top + UI.Sizes.ButtonHeight + GAP
 
 -- Minimap button (owner 2026-11-20): one click puts the pole on, the next one the weapons from before back on.
@@ -224,6 +251,17 @@ minimapBorder:SetPoint("TOPLEFT")
 minimapBorder:SetTexture([[Interface\Minimap\MiniMap-TrackingBorder]])
 
 local hint = textLine(top, UI.Fonts.Muted)
+-- Reel in has no button (WoW lets no addon button interact): its arrow stands in front of the hint.
+local reelArrow = arrowIcon(content, "DOWN")
+reelArrow:SetPoint("TOPLEFT", PAD, -top - 1)
+local hintTop = top
+local function placeHint(withArrow)
+    reelArrow:SetShown(withArrow)
+    local indent = withArrow and ARROW + UI.Spacing.SM or 0
+    hint:ClearAllPoints()
+    hint:SetPoint("TOPLEFT", PAD + indent, -hintTop)
+    hint:SetWidth(WIDTH - 2 * PAD - indent)
+end
 local HINT_LINES = 2
 local CONTENT_HEIGHT = top + HINT_LINES * LINE
 
@@ -259,7 +297,7 @@ local TEST = { skill = { rank = 75, modifier = 25, max = 150 }, lure = 510, cast
 
 -- Arrow keys in fishing mode (owner-approved 2026-11-20, AGENTS.md): temporary override bindings owned by the bar —
 -- never saved, cleared as soon as the pole leaves the hand, the player hides the bar or turns the setting off.
--- Up = cast, right = lure, left = catches, down = reel in (Interact with Target, owner 2026-11-25).
+-- Up = cast, right = lure, left = weapons back, down = reel in (Interact with Target, owner 2026-11-25).
 -- Out of combat only (bindings are protected).
 local arrowsSet = "" -- the bindings set now, as one string (only re-bound when it changes)
 applyArrowKeys = function(mainIsPole)
@@ -334,10 +372,13 @@ local function paintTexts()
         lureText:SetText((current.mainIsPole or testMode) and L.LURE_NONE or L.NO_POLE)
         lureText:SetTextColor(UI.Color("TextMuted"))
     end
+    for _, icon in ipairs(arrows) do icon:SetShown(DB.arrowKeys) end
     local key = interactKey()
-    if not key and DB and Logic.ArrowKeysOn(DB, current.mainIsPole, testMode, hiddenByPlayer) then
-        key = GetBindingText and GetBindingText("DOWN") or "DOWN"
-    end
+    -- Test mode shows the arrows as they would be while fishing (no keys are bound then).
+    local arrowsOn = Logic.ArrowKeysOn(DB, current.mainIsPole, testMode, hiddenByPlayer)
+        or (testMode and DB.arrowKeys)
+    if not key and arrowsOn then key = GetBindingText and GetBindingText("DOWN") or "DOWN" end
+    placeHint(arrowsOn)
     if not key then hint:SetText(L.REEL_NO_KEY)
     elseif not softInteractOn() then hint:SetText(L.REEL_SOFT_OFF:format(key))
     else hint:SetText(L.REEL_KEY:format(key)) end
@@ -613,6 +654,13 @@ local function startDiagnoseCommand()
     say("DIAGNOSE_ON")
 end
 
+-- The catch list (owner 2026-11-25: no bar button any more): ••• menu "Catches" or /pfish catches.
+local function toggleCatches()
+    if not DB then return end
+    DB.showCatches = not DB.showCatches
+    Catches.Show(window:IsShown() and DB.showCatches, testMode)
+end
+
 local COMMANDS = {
     [""] = function() setShown(not window:IsShown()) end,
     show = function() setShown(true) end,
@@ -622,6 +670,7 @@ local COMMANDS = {
     reset = resetPosition,
     settings = openSettings,
     test = toggleTestMode,
+    catches = toggleCatches,
     debug = printDebug,
     diagnose = startDiagnoseCommand,
     version = function() say("VERSION", addonVersion()) end,
@@ -647,6 +696,7 @@ window:SetMenu(function()
         { text = window:IsLocked() and "UNLOCK" or "LOCK",
             onClick = function() window:SetLocked(not window:IsLocked()) end },
         { text = DB.collapsed and "EXPAND" or "COLLAPSE", onClick = toggleCollapsed },
+        { text = "CATCHES", checked = DB.showCatches, onClick = toggleCatches },
         { text = "TEST_MODE", checked = testMode, onClick = toggleTestMode },
         { text = "HIDE", onClick = function() setShown(false) end },
     }
@@ -671,7 +721,11 @@ local function gearTooltip()
     if readGear().mainIsPole then return { L.EQUIP_WEAPONS, L.NO_WEAPONS_TIP } end
     return { L.EQUIP_POLE, L.GEAR_NONE_TIP }
 end
-UI.SetTooltip(gear, gearTooltip)
+UI.SetTooltip(gear, function()
+    local lines = gearTooltip()
+    lines[#lines + 1] = keyLine("LEFT")
+    return lines
+end)
 UI.SetTooltip(minimapButton, function()
     local lines = gearTooltip()
     lines[1] = "PaTiFish: " .. lines[1]
@@ -698,7 +752,6 @@ minimapButton:SetScript("OnDragStart", function(self, button)
     end)
 end)
 minimapButton:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
-UI.SetTooltip(catchesButton, function() return { L.CATCHES, L.CATCHES_TIP, keyLine("LEFT") } end)
 
 -- Events ---------------------------------------------------------------------------------------------------------
 

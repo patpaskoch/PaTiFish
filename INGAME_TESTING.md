@@ -107,6 +107,12 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   - ✅ VERIFIED 2026-11-25
   - Owner: „jetzt geht es“ (im Chat bestätigt).
 
+- [ ] PT-FISH-021 Neue Leiste (Owner 2026-11-25): Angel anlegen → oben breit „Auswerfen“ mit Pfeil nach oben,
+  darunter links „Waffen“ mit Pfeil nach links, rechts „Köder“ mit Pfeil nach rechts; vor der Hinweiszeile ein Pfeil
+  nach unten. Kein Knopf „Fänge“ mehr. Pfeil links legt die Waffen wieder an. Einstellungen → Pfeiltasten aus → alle
+  Pfeile verschwinden. ••• → „Fänge“ (oder `/pfish catches`) blendet die Fang-Liste ein und aus. Nichts abgeschnitten
+  - MANUAL TEST REQUIRED
+
 - [x] PT-FISH-012 Fisch fangen → „Fänge“ zeigt ihn mit Anzahl; mehr fangen → Zahl steigt, meiste oben; bleibt nach
   `/reload`; volle Tasche (Fisch bleibt liegen) zählt nicht
   - ✅ VERIFIED 2026-11-21
