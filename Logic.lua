@@ -278,6 +278,13 @@ function Logic.AngleTo(dx, dy)
     return angle
 end
 
+-- WoW's "SoftTargetInteract": 0 off, 1 gamepad only, 2 keyboard and mouse, 3 always. Only 2 and 3 let a key such as
+-- arrow down find the bobber (owner 2026-11-25: with 1 the hint said "press arrow down" and nothing happened).
+function Logic.SoftInteractForKeys(value)
+    value = tostring(value)
+    return value == "2" or value == "3"
+end
+
 -- The arrow bindings to set: Logic.ARROW_KEYS without the keys the player already bound to "Interact with Target"
 -- (owner 2026-11-20: such a key reels in already, it is never taken).
 function Logic.ArrowBindings(reserved)

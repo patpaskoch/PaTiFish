@@ -133,8 +133,7 @@ end
 
 local SOFT_INTERACT = "SoftTargetInteract"
 local function softInteractOn()
-    local value = GetCVar and GetCVar(SOFT_INTERACT)
-    return value ~= nil and value ~= "0"
+    return Logic.SoftInteractForKeys(GetCVar and GetCVar(SOFT_INTERACT))
 end
 
 -- Window ---------------------------------------------------------------------------------------------------------
