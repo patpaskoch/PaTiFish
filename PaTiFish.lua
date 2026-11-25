@@ -601,6 +601,8 @@ local function printDebug()
             tostring(lureLeft(current))),
         ("Interact key %s · %s %s · sound backup %s · combat %s"):format(tostring(interactKey()), SOFT_INTERACT,
             tostring(GetCVar(SOFT_INTERACT)), DB.soundBackup and "yes" or "no", InCombatLockdown() and "yes" or "no"),
+        ("Arrow keys set: %s · DOWN does %s · saved Interact keys %s"):format(arrowsSet == "" and "none" or arrowsSet,
+            tostring(GetBindingAction and GetBindingAction("DOWN", true)), table.concat(savedInteractKeys, "/")),
         ("APIs: GetSkillLineInfo %s · GetWeaponEnchantInfo %s · GetItemInfoInstant %s · RegisterAllEvents %s"):format(
             GetSkillLineInfo and "yes" or "no", GetWeaponEnchantInfo and "yes" or "no",
             GetItemInfoInstant and "yes" or "no", spy.RegisterAllEvents and "yes" or "no"),
