@@ -95,7 +95,7 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   - ✅ VERIFIED 2026-11-21
   - Owner: auf der Testseite mit „Geht“ bestätigt.
 
-- [ ] PT-FISH-020 Pfeil runter holt ein (Owner 2026-11-25): Angel anlegen, auswerfen (Pfeil hoch), warten bis der
+- [x] PT-FISH-020 Pfeil runter holt ein (Owner 2026-11-25): Angel anlegen, auswerfen (Pfeil hoch), warten bis der
   Schwimmer platscht, Pfeil runter drücken → der Fisch wird eingeholt. Die Zeile unter dem Wurfbalken sagt
   „Einholen: Pfeil runter drücken …“. Waffen zurück geht jetzt über den Knopf „Waffen“ oder das Minimap-Symbol;
   danach bewegt Pfeil runter wieder die Figur.
@@ -104,6 +104,8 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   - 🔧 FIX IMPLEMENTED 2026-11-25 („Weiches Interagieren“ zählt nur noch für Tastatur (Wert 2/3), nicht für
     „nur Controller“ (1); PaTiFish → Einstellungen → Häkchen „Weiches Interagieren für Tastatur“ setzen)
   - MANUAL RETEST REQUIRED
+  - ✅ VERIFIED 2026-11-25
+  - Owner: „jetzt geht es“ (im Chat bestätigt).
 
 - [x] PT-FISH-012 Fisch fangen → „Fänge“ zeigt ihn mit Anzahl; mehr fangen → Zahl steigt, meiste oben; bleibt nach
   `/reload`; volle Tasche (Fisch bleibt liegen) zählt nicht
