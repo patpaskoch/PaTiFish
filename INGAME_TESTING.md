@@ -138,3 +138,10 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   - MANUAL RETEST REQUIRED
   - ✅ VERIFIED 2026-11-21
   - Owner: auf der Testseite mit „Geht“ bestätigt.
+
+## Leiste ohne Angel öffnen (2026-11-29)
+
+- [ ] PT-FISH-022 Ohne Angel in der Hand (Angel in der Tasche), außerhalb des Kampfs: in PaTiSuite auf „Fish“ klicken →
+  die Leiste erscheint, keine Meldung „im Kampf nicht möglich“; der linke Knopf heißt „Angel an“ und legt die Angel an
+  (danach heißt er „Waffen“); nochmal „Fish“ in PaTiSuite → Leiste weg. Dasselbe mit `/pfish`: zusätzlich ein Hinweis
+  im Chat, dass noch keine Angel in der Hand ist

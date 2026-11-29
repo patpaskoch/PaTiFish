@@ -303,10 +303,13 @@ function Logic.ArrowKeysOn(db, mainIsPole, testMode, hiddenByPlayer)
 end
 
 -- The bar shows while the pole is in the hand (owner 2026-11-20), in test mode, and never while the player hid it
--- with /pfish hide until the pole changes again.
-function Logic.BarShown(mainIsPole, testMode, hiddenByPlayer)
+-- with /pfish hide until the pole changes again. shownByPlayer (owner 2026-11-29: "Fish" in PaTiSuite said
+-- "not possible in combat" without the pole): opened by the player without the pole — its Weapons button then puts
+-- the pole on; it lasts until the pole changes, like a hide.
+function Logic.BarShown(mainIsPole, testMode, hiddenByPlayer, shownByPlayer)
     if testMode then return true end
-    return mainIsPole == true and not hiddenByPlayer
+    if hiddenByPlayer then return false end
+    return mainIsPole == true or shownByPlayer == true
 end
 
 -- Whether the sound boost should end now: lastCastEnd = when the last cast stopped (nil while one runs).

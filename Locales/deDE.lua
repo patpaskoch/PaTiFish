@@ -56,7 +56,7 @@ L.SOFT_INTERACT = "Weiches Interagieren für Tastatur: die Interagieren-Taste (P
 
 -- Chat
 L.HIDDEN_HINT = "ausgeblendet. /pfish show holt es zurück."
-L.NO_POLE_HINT = "die Leiste erscheint mit einer Angel in der Hand (Minimap-Knopf oder /pfish test)."
+L.NO_POLE_HINT = "noch keine Angel in der Hand: „Angel an“ in der Leiste (oder der Minimap-Knopf) legt sie an."
 L.DIAGNOSE_ON = "Biss-Diagnose an: einmal auswerfen und auf einen Biss warten; die Ereignisse dieses Wurfs stehen danach im Chat."
 L.DIAGNOSE_RESULT = "Biss-Diagnose: %d verschiedene Ereignisse während des Wurfs (Zeit nach dem Auswerfen):"
 L.HELP = "/pfish show, hide, lock, unlock, reset, settings, test, catches, debug, diagnose, version"

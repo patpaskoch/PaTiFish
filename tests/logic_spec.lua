@@ -129,6 +129,10 @@ describe("Pole and weapons (owner 2026-11-20)", function()
         assert.is_false(Logic.BarShown(false, false, false))
         assert.is_false(Logic.BarShown(true, false, true))
         assert.is_true(Logic.BarShown(false, true, true))
+        -- Opened by the player without the pole (PaTiSuite, /pfish; owner 2026-11-29): shown, a hide still wins.
+        assert.is_true(Logic.BarShown(false, false, false, true))
+        assert.is_false(Logic.BarShown(false, false, true, true))
+        assert.is_true(Logic.BarShown(true, false, false, false))
     end)
 end)
 

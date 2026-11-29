@@ -56,7 +56,7 @@ L.SOFT_INTERACT = "Soft interact for keyboard: the Interact key (arrow down) fin
 
 -- Chat
 L.HIDDEN_HINT = "hidden. /pfish show brings it back."
-L.NO_POLE_HINT = "the bar shows with a fishing pole in your hands (minimap button or /pfish test)."
+L.NO_POLE_HINT = "no fishing pole in your hands yet: \"Pole on\" in the bar (or the minimap button) puts it on."
 L.DIAGNOSE_ON = "bite diagnosis on: cast once and wait for a bite; the events of that cast are listed when it ends."
 L.DIAGNOSE_RESULT = "bite diagnosis: %d different events during the cast (time after the cast start):"
 L.HELP = "/pfish show, hide, lock, unlock, reset, settings, test, catches, debug, diagnose, version"

@@ -283,6 +283,7 @@ local lastCastEnd          -- when the last cast stopped (sound restore timer)
 local pendingButtons = false
 local applyArrowKeys -- defined below (needs the buttons); called from applyButtons
 local hiddenByPlayer = false -- /pfish hide: the bar stays hidden until the pole changes
+local shownByPlayer = false  -- /pfish or PaTiSuite without the pole: the bar stays shown until the pole changes
 local lastPole              -- mainIsPole of the last applyButtons
 local gearMode             -- "POLE" | "WEAPONS" | nil (what the gear button does now)
 local bestLure
@@ -325,15 +326,19 @@ local function applyButtons()
     local current = readGear()
     local mode, macro = Logic.GearAction(current)
     gearMode = mode
-    gear:SetAttribute("macrotext", mode == "WEAPONS" and macro or nil) -- the bar only shows with the pole on
-    gear:SetEnabled(mode == "WEAPONS")
+    -- Without the pole (bar opened by the player) the same button puts the pole on, like the minimap button.
+    gear:SetAttribute("macrotext", macro)
+    gear:SetEnabled(mode ~= nil)
+    UI.BindText(gear.label, mode == "POLE" and "EQUIP_POLE" or "EQUIP_WEAPONS") -- follows language changes
     minimapButton:SetAttribute("macrotext", macro)
     minimapButton:SetShown(DB.minimapButton)
     minimapButton:ClearAllPoints()
     minimapButton:SetPoint("CENTER", Minimap, "CENTER", Logic.MinimapPosition(DB, MINIMAP_RADIUS))
     -- The bar follows the pole: shown with it, hidden without it (a /pfish hide lasts until the pole changes).
-    if current.mainIsPole ~= lastPole then hiddenByPlayer, lastPole = false, current.mainIsPole end
-    window:SetShown(Logic.BarShown(current.mainIsPole, testMode, hiddenByPlayer))
+    if current.mainIsPole ~= lastPole then
+        hiddenByPlayer, shownByPlayer, lastPole = false, false, current.mainIsPole
+    end
+    window:SetShown(Logic.BarShown(current.mainIsPole, testMode, hiddenByPlayer, shownByPlayer))
     Catches.Show(window:IsShown() and DB.showCatches, testMode)
     applyArrowKeys(current.mainIsPole)
 end
@@ -590,11 +595,9 @@ end
 
 local function setShown(shown, quiet)
     if InCombatLockdown() then if not quiet then say("COMBAT_LOCKED") end return false end
-    if shown and not testMode and not readGear().mainIsPole then
-        if not quiet then say("NO_POLE_HINT") end
-        return false
-    end
-    hiddenByPlayer = not shown
+    local mainIsPole = readGear().mainIsPole
+    if shown and not testMode and not mainIsPole and not quiet then say("NO_POLE_HINT") end
+    hiddenByPlayer, shownByPlayer = not shown, shown and not mainIsPole
     window:SetShown(shown)
     Catches.Show(shown and DB.showCatches, testMode)
     applyArrowKeys(readGear().mainIsPole)
