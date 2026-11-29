@@ -60,6 +60,7 @@ L.NO_POLE_HINT = "noch keine Angel in der Hand: „Angel an“ in der Leiste (od
 L.EQUIP_FAILED = "Angel bzw. Waffen konnten nicht gewechselt werden: %s (bitte /pfish debug schicken)."
 L.DIAGNOSE_ON = "Biss-Diagnose an: einmal auswerfen und auf einen Biss warten; die Ereignisse dieses Wurfs stehen danach im Chat."
 L.DIAGNOSE_RESULT = "Biss-Diagnose: %d verschiedene Ereignisse während des Wurfs (Zeit nach dem Auswerfen):"
+L.DIAGNOSE_TAIL = "Biss-Diagnose: alle Ereignisse der letzten %d s vor dem Einholen (auch wiederholte):"
 L.HELP = "/pfish show, hide, lock, unlock, reset, settings, test, catches, debug, diagnose, version"
 L.VERSION = "Version %s"
 L.CMD_DIAGNOSE = "Ereignisse des nächsten Wurfs auflisten (meldet WoW den Biss?)"

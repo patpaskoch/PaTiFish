@@ -159,3 +159,6 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   sind wieder in der Hand, die Leiste ist weg, der Punkt bei „Fish“ ist rot. Dasselbe mit `/pfish` (an und aus)
 - [ ] PT-FISH-025 Gar keine Angel (weder Hand noch Tasche): „Fish“ in PaTiSuite → die Leiste erscheint trotzdem, der
   linke Knopf heißt „Angel an“; nochmal „Fish“ → Leiste weg, Punkt rot; kein Lua-Fehler, kein `ADDON_ACTION_BLOCKED`
+- [ ] PT-FISH-026 `/pfish diagnose`, auswerfen, beim Wackeln des Schwimmers **etwa 2 Sekunden warten**, dann einholen:
+  nach der ersten Liste folgt „alle Ereignisse der letzten 6 s vor dem Einholen“ (auch wiederholte, mit ×n); bitte
+  beide Listen als Screenshot an Claude schicken (sucht ein Ereignis genau beim Biss)

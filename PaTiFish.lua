@@ -452,20 +452,33 @@ end
 
 -- Bite diagnosis (owner 2026-11-20): while on, every event during one cast is recorded and printed when it ends, to
 -- find out whether this client sends anything when a fish bites. Off again after one cast.
-local diagnose = { on = false, seen = {}, order = {} }
+-- 2026-11-29: the first list holds each event once (first time only), so a repeated event at the bite was hidden;
+-- the second list shows every event of the last seconds before you reel in, repeats included.
+local diagnose = { on = false, seen = {}, order = {}, recent = {} }
+local DIAGNOSE_TAIL = 6 -- seconds before the cast ends that are listed in full
 local spy = CreateFrame("Frame")
 spy:SetScript("OnEvent", function(_, event)
+    local at = GetTime() - (castStart or GetTime())
+    local recent = diagnose.recent
+    recent[#recent + 1] = { at = at, event = event }
+    if #recent > 2000 then -- keep only the tail: drop what is older than DIAGNOSE_TAIL
+        local kept = {}
+        for _, entry in ipairs(recent) do
+            if entry.at >= at - DIAGNOSE_TAIL then kept[#kept + 1] = entry end
+        end
+        diagnose.recent = kept
+    end
     if diagnose.seen[event] then return end
-    diagnose.seen[event] = GetTime() - (castStart or GetTime())
+    diagnose.seen[event] = at
     diagnose.order[#diagnose.order + 1] = event
 end)
 
 local function startDiagnosis()
-    diagnose.seen, diagnose.order = {}, {}
+    diagnose.seen, diagnose.order, diagnose.recent = {}, {}, {}
     if spy.RegisterAllEvents then spy:RegisterAllEvents() end
 end
 
-local DIAGNOSE_MAX = 40
+local DIAGNOSE_MAX, DIAGNOSE_TAIL_MAX = 40, 30
 local function finishDiagnosis()
     if spy.UnregisterAllEvents then spy:UnregisterAllEvents() end
     diagnose.on = false
@@ -473,6 +486,26 @@ local function finishDiagnosis()
     for index, event in ipairs(diagnose.order) do
         if index > DIAGNOSE_MAX then break end
         print(("  %.1f s  %s"):format(diagnose.seen[event], event))
+    end
+    -- The tail: every event, the same event in a row counted (×n) so one line stays one line.
+    local recent = diagnose.recent
+    local last = #recent > 0 and recent[#recent].at or 0
+    local lines = {}
+    for _, entry in ipairs(recent) do
+        if entry.at >= last - DIAGNOSE_TAIL then
+            local previous = lines[#lines]
+            if previous and previous.event == entry.event then
+                previous.count = previous.count + 1
+            else
+                lines[#lines + 1] = { at = entry.at, event = entry.event, count = 1 }
+            end
+        end
+    end
+    say("DIAGNOSE_TAIL", DIAGNOSE_TAIL)
+    local first = math.max(1, #lines - DIAGNOSE_TAIL_MAX + 1) -- the newest lines: the bite is just before the reel
+    for index = first, #lines do
+        local line = lines[index]
+        print(("  %.1f s  %s%s"):format(line.at, line.event, line.count > 1 and (" ×" .. line.count) or ""))
     end
 end
 

@@ -60,6 +60,7 @@ L.NO_POLE_HINT = "no fishing pole in your hands yet: \"Pole on\" in the bar (or 
 L.EQUIP_FAILED = "could not swap the pole or weapons: %s (please send /pfish debug)."
 L.DIAGNOSE_ON = "bite diagnosis on: cast once and wait for a bite; the events of that cast are listed when it ends."
 L.DIAGNOSE_RESULT = "bite diagnosis: %d different events during the cast (time after the cast start):"
+L.DIAGNOSE_TAIL = "bite diagnosis: every event of the last %d s before the cast ended (repeats too):"
 L.HELP = "/pfish show, hide, lock, unlock, reset, settings, test, catches, debug, diagnose, version"
 L.VERSION = "version %s"
 L.CMD_DIAGNOSE = "list the events of the next cast (does WoW report the bite?)"
