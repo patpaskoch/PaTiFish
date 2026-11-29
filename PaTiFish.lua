@@ -630,8 +630,20 @@ end
 -- "Fish" in PaTiSuite or /pfish, exactly like the Weapons button. pcall: an odd client must not break the toggle.
 local equipItem = (C_Item and C_Item.EquipItemByName) or EquipItemByName
 local lastSwap = "none" -- /pfish debug: what the last Fish on/off swap did (owner 2026-11-29: the pole did not go on)
+-- Login/reload (owner 2026-11-29: the pole went on after /reload): PaTiSuite then restores the remembered "Fish on"
+-- through suiteSetShown. That is no click: no gear swap until a few seconds after the first PLAYER_ENTERING_WORLD.
+local LOGIN_QUIET = 3 -- seconds after entering the world
+local loginQuiet = true
+local loginTimer = CreateFrame("Frame")
+loginTimer:Hide()
+loginTimer:SetScript("OnUpdate", function(self, elapsed)
+    self.left = (self.left or LOGIN_QUIET) - elapsed
+    if self.left <= 0 then loginQuiet = false; self:Hide() end
+end)
+
 local function swapForBar(shown)
     if testMode then return false end
+    if loginQuiet then lastSwap = "skipped (login/reload restore, not a click)"; return false end
     if not equipItem then lastSwap = "no EquipItemByName in this client"; return false end
     local gear = readGear()
     local list = Logic.SwapForBar(gear, shown)
@@ -831,6 +843,7 @@ events:SetScript("OnEvent", function(_, event, unit, _, spellID)
         refresh()
         return
     end
+    if event == "PLAYER_ENTERING_WORLD" and loginQuiet and not loginTimer:IsShown() then loginTimer:Show() end
     if not DB then return end
     if event == "UNIT_SPELLCAST_CHANNEL_START" then
         if unit == "player" then castStarted(spellID) end

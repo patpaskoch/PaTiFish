@@ -162,3 +162,6 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
 - [ ] PT-FISH-026 `/pfish diagnose`, auswerfen, beim Wackeln des Schwimmers **etwa 2 Sekunden warten**, dann einholen:
   nach der ersten Liste folgt „alle Ereignisse der letzten 6 s vor dem Einholen“ (auch wiederholte, mit ×n); bitte
   beide Listen als Screenshot an Claude schicken (sucht ein Ereignis genau beim Biss)
+- [ ] PT-FISH-027 Waffen in der Hand, Fish in PaTiSuite an, `/reload` (Owner 2026-11-29: danach war die Angel in der
+  Hand): nach dem Laden bleiben die Waffen in der Hand; ein Klick auf „Fish“ in PaTiSuite wechselt danach wie gewohnt;
+  `/pfish debug` direkt nach dem Laden zeigt „Fish on/off swap: skipped (login/reload restore …)“
