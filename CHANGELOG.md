@@ -1,6 +1,10 @@
 # Changelog
 
 Format: `## [Unreleased]` / `## [x.y.z] - YYYY-MM-DD` with Added, Changed, Fixed, Removed, Known Issues.
+### Changed
+- `/pfish diagnose` also lists every event of the last 6 seconds before the cast ends, repeats included (owner
+  2026-11-29: the first list shows each event once, so a repeated event at the bite could hide; no new event type came
+  between the cast and the reel).
 
 ## [Unreleased] — 0.1.0
 ### Added
