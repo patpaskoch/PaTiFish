@@ -29,8 +29,9 @@ Format: `## [Unreleased]` / `## [x.y.z] - YYYY-MM-DD` with Added, Changed, Fixed
 - `/pfish diagnose`: lists the events of one cast, to find out whether this client reports the bite.
 ### Fixed
 - "Fish" in PaTiSuite (and `/pfish`) did nothing without the pole in your hands, and PaTiSuite then wrongly said
-  "not possible in combat" (owner 2026-11-29). The bar now opens without the pole too; its left button reads "Pole on"
-  and puts the pole on. Without the pole a hide or a pole change closes it again as before.
+  "not possible in combat" (owner 2026-11-29). "Fish" on (PaTiSuite or `/pfish`) now puts the pole from your bags on
+  and shows the bar; "Fish" off puts your remembered weapons back on and hides it — like the Weapons button, out of
+  combat only. Without any pole the bar still opens; its left button then reads "Pole on".
 - A fishing pole in the bags was not found (owner 2026-11-20): known poles are recognised by item ID too, and the bags
   are read again when the mouse is over the button.
 ### Known Issues

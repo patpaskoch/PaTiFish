@@ -141,7 +141,15 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
 
 ## Leiste ohne Angel öffnen (2026-11-29)
 
-- [ ] PT-FISH-022 Ohne Angel in der Hand (Angel in der Tasche), außerhalb des Kampfs: in PaTiSuite auf „Fish“ klicken →
+- ~~PT-FISH-022 Ohne Angel in der Hand (Angel in der Tasche), außerhalb des Kampfs: in PaTiSuite auf „Fish“ klicken →
   die Leiste erscheint, keine Meldung „im Kampf nicht möglich“; der linke Knopf heißt „Angel an“ und legt die Angel an
   (danach heißt er „Waffen“); nochmal „Fish“ in PaTiSuite → Leiste weg. Dasselbe mit `/pfish`: zusätzlich ein Hinweis
-  im Chat, dass noch keine Angel in der Hand ist
+  im Chat, dass noch keine Angel in der Hand ist~~
+  - RETIRED 2026-11-29 – Owner: „Fish“ aus soll die Angel weg- und die Waffen wieder anlegen; ersetzt durch
+    PT-FISH-023 bis PT-FISH-025
+- [ ] PT-FISH-023 Waffen in der Hand, Angel in der Tasche, außerhalb des Kampfs: in PaTiSuite auf „Fish“ klicken → die
+  Angel ist in der Hand, die Leiste erscheint, der Punkt bei „Fish“ ist grün; kein Hinweis „im Kampf nicht möglich“
+- [ ] PT-FISH-024 Danach nochmal „Fish“ in PaTiSuite → die Angel ist weg, deine Waffen von vorher (auch Schild/Nebenhand)
+  sind wieder in der Hand, die Leiste ist weg, der Punkt bei „Fish“ ist rot. Dasselbe mit `/pfish` (an und aus)
+- [ ] PT-FISH-025 Gar keine Angel (weder Hand noch Tasche): „Fish“ in PaTiSuite → die Leiste erscheint trotzdem, der
+  linke Knopf heißt „Angel an“; nochmal „Fish“ → Leiste weg, Punkt rot; kein Lua-Fehler, kein `ADDON_ACTION_BLOCKED`

@@ -136,6 +136,21 @@ describe("Pole and weapons (owner 2026-11-20)", function()
     end)
 end)
 
+describe("Pole and weapons when the bar is toggled (owner 2026-11-29)", function()
+    it("on: the bag pole; off: the saved weapons back; nothing when there is nothing to swap", function()
+        local Logic = load()
+        assert.same({ { item = 6256, slot = 16 } }, Logic.SwapForBar({ mainIsPole = false, bagPole = 6256 }, true))
+        assert.same({}, Logic.SwapForBar({ mainIsPole = true, bagPole = 6256 }, true)) -- already in the hand
+        assert.same({}, Logic.SwapForBar({ mainIsPole = false }, true)) -- no pole anywhere
+        assert.same({ { item = 2489, slot = 16 }, { item = 2129, slot = 17 } },
+            Logic.SwapForBar({ mainIsPole = true, saved = { main = 2489, off = 2129 } }, false))
+        local mainOnly = { mainIsPole = true, saved = { main = 2489 } }
+        assert.same({ { item = 2489, slot = 16 } }, Logic.SwapForBar(mainOnly, false))
+        assert.same({}, Logic.SwapForBar({ mainIsPole = true }, false)) -- no weapons remembered: the pole stays
+        assert.same({}, Logic.SwapForBar({ mainIsPole = false, saved = { main = 2489 } }, false)) -- no pole in hand
+    end)
+end)
+
 describe("Catch log", function()
     it("adds stacks, keeps the name and lists most caught first", function()
         local Logic = load()

@@ -593,10 +593,26 @@ local function toggleCollapsed()
     refresh()
 end
 
+-- Equips from addon code, out of combat only (equipping is not a protected action there): the player's own click on
+-- "Fish" in PaTiSuite or /pfish, exactly like the Weapons button. pcall: an odd client must not break the toggle.
+local equipItem = (C_Item and C_Item.EquipItemByName) or EquipItemByName
+local function swapForBar(shown)
+    if testMode or not equipItem then return false end
+    local gear = readGear()
+    local list = Logic.SwapForBar(gear, shown)
+    if shown and #list > 0 then
+        local saved = Logic.WeaponsToSave(gear)
+        if saved then DB.weapons = saved end -- remembered first, as the Weapons button does
+    end
+    for _, swap in ipairs(list) do pcall(equipItem, "item:" .. swap.item, swap.slot) end
+    return #list > 0
+end
+
 local function setShown(shown, quiet)
     if InCombatLockdown() then if not quiet then say("COMBAT_LOCKED") end return false end
+    local swapping = swapForBar(shown) -- the equip lands a moment later; the pole events then refresh the bar
     local mainIsPole = readGear().mainIsPole
-    if shown and not testMode and not mainIsPole and not quiet then say("NO_POLE_HINT") end
+    if shown and not testMode and not mainIsPole and not swapping and not quiet then say("NO_POLE_HINT") end
     hiddenByPlayer, shownByPlayer = not shown, shown and not mainIsPole
     window:SetShown(shown)
     Catches.Show(shown and DB.showCatches, testMode)

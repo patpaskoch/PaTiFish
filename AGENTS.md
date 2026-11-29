@@ -18,8 +18,10 @@ Addon facts: `../../PaTiAdmin/docs/ARCHITECTURE.md` · open issues: `../../PaTiA
   `SetOverrideBinding` binds Down = `INTERACTTARGET` (reel in). Override bindings only (never saved, no
   SaveBindings), set and cleared out of combat, cleared when the pole leaves the hand, the bar is hidden or the
   setting is off.
-- Bar visibility: shown while the pole is in the hand; also opened without it by the player (`/pfish`, PaTiSuite;
-  owner 2026-11-29) — then the left button puts the pole on ("Pole on"). A pole change resets both hide and show.
+- Bar visibility: shown while the pole is in the hand. The player's "Fish" on/off (`/pfish`, PaTiSuite; owner
+  2026-11-29) also swaps gear like the Weapons button (`Logic.SwapForBar`, `EquipItemByName`, out of combat only):
+  on = the bag pole, off = the saved weapons back. Without any pole the bar opens anyway ("Pole on" button). A pole
+  change resets both hide and show.
 - Bar (owner 2026-11-25): Cast on top, below three buttons as the keys lie — Weapons ← · Reel in ↓ · Lure →, each
   arrow right in front of its name. "Reel in" is display only (tooltip; no addon button can interact). No Catches
   button: the list is toggled from the ••• menu or `/pfish catches`.

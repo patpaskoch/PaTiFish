@@ -149,6 +149,22 @@ function Logic.GearAction(gear)
     return nil
 end
 
+-- Showing/hiding the bar from PaTiSuite or /pfish (owner 2026-11-29: "Fish" off should take the pole away): what
+-- to equip for shown = true (the pole from the bags) or false (the saved weapons back). Returns a list of
+-- { item = id, slot = inventory slot } (empty = nothing to swap).
+function Logic.SwapForBar(gear, shown)
+    if shown then
+        if gear.mainIsPole or not itemId(gear.bagPole) then return {} end
+        return { { item = gear.bagPole, slot = Logic.MAIN_HAND } }
+    end
+    if not gear.mainIsPole then return {} end
+    local saved = Logic.CleanWeapons(gear.saved)
+    if not saved then return {} end
+    local list = { { item = saved.main, slot = Logic.MAIN_HAND } }
+    if saved.off then list[2] = { item = saved.off, slot = Logic.OFF_HAND } end
+    return list
+end
+
 -- What to remember just before the pole goes on: the weapons in the hands now (nil without a main-hand weapon).
 function Logic.WeaponsToSave(gear)
     if gear.mainIsPole then return nil end
