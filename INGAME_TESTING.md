@@ -62,10 +62,12 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
 - [x] PT-FISH-009 Anzeige „Angeln x / y“ stimmt mit dem Fertigkeiten-Fenster; mit Köder steht „(+25)“ o. ä. dahinter
   - ✅ VERIFIED 2026-11-21
   - Owner: auf der Testseite mit „Geht“ bestätigt.
-- [ ] PT-FISH-010 Hinweis unten: ohne Taste für „Mit Ziel interagieren“ steht der Weg zur Tastenbelegung; mit Taste und
+- [x] PT-FISH-010 Hinweis unten: ohne Taste für „Mit Ziel interagieren“ steht der Weg zur Tastenbelegung; mit Taste und
   „Weiches Interagieren“ an: beim Platschen Taste drücken → Fisch wird eingeholt, ohne den Schwimmer anzuklicken
   - ❌ FAIL 2026-11-21
   - Owner: auf der Testseite „Geht nicht“; die Notiz ging verloren (Speicherfehler der Testseite, behoben 2026-11-21) – Owner fragen, was passiert ist.
+  - ✅ VERIFIED 2026-11-26
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
 - [x] PT-FISH-011 Tastenbelegung > PaTiFish: Auswerfen, Köder und „Angel an / Waffen zurück“ lassen sich belegen und
   funktionieren
   - ✅ VERIFIED 2026-11-21
@@ -153,15 +155,25 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   im Chat, dass noch keine Angel in der Hand ist~~
   - RETIRED 2026-11-29 – Owner: „Fish“ aus soll die Angel weg- und die Waffen wieder anlegen; ersetzt durch
     PT-FISH-023 bis PT-FISH-025
-- [ ] PT-FISH-023 Waffen in der Hand, Angel in der Tasche, außerhalb des Kampfs: in PaTiSuite auf „Fish“ klicken → die
+- [x] PT-FISH-023 Waffen in der Hand, Angel in der Tasche, außerhalb des Kampfs: in PaTiSuite auf „Fish“ klicken → die
   Angel ist in der Hand, die Leiste erscheint, der Punkt bei „Fish“ ist grün; kein Hinweis „im Kampf nicht möglich“
-- [ ] PT-FISH-024 Danach nochmal „Fish“ in PaTiSuite → die Angel ist weg, deine Waffen von vorher (auch Schild/Nebenhand)
+  - ✅ VERIFIED 2026-11-29
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
+- [x] PT-FISH-024 Danach nochmal „Fish“ in PaTiSuite → die Angel ist weg, deine Waffen von vorher (auch Schild/Nebenhand)
   sind wieder in der Hand, die Leiste ist weg, der Punkt bei „Fish“ ist rot. Dasselbe mit `/pfish` (an und aus)
-- [ ] PT-FISH-025 Gar keine Angel (weder Hand noch Tasche): „Fish“ in PaTiSuite → die Leiste erscheint trotzdem, der
+  - ✅ VERIFIED 2026-11-29
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
+- [x] PT-FISH-025 Gar keine Angel (weder Hand noch Tasche): „Fish“ in PaTiSuite → die Leiste erscheint trotzdem, der
   linke Knopf heißt „Angel an“; nochmal „Fish“ → Leiste weg, Punkt rot; kein Lua-Fehler, kein `ADDON_ACTION_BLOCKED`
-- [ ] PT-FISH-026 `/pfish diagnose`, auswerfen, beim Wackeln des Schwimmers **etwa 2 Sekunden warten**, dann einholen:
+  - ✅ VERIFIED 2026-11-29
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
+- [x] PT-FISH-026 `/pfish diagnose`, auswerfen, beim Wackeln des Schwimmers **etwa 2 Sekunden warten**, dann einholen:
   nach der ersten Liste folgt „alle Ereignisse der letzten 6 s vor dem Einholen“ (auch wiederholte, mit ×n); bitte
   beide Listen als Screenshot an Claude schicken (sucht ein Ereignis genau beim Biss)
-- [ ] PT-FISH-027 Waffen in der Hand, Fish in PaTiSuite an, `/reload` (Owner 2026-11-29: danach war die Angel in der
+  - ✅ VERIFIED 2026-11-29
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
+- [x] PT-FISH-027 Waffen in der Hand, Fish in PaTiSuite an, `/reload` (Owner 2026-11-29: danach war die Angel in der
   Hand): nach dem Laden bleiben die Waffen in der Hand; ein Klick auf „Fish“ in PaTiSuite wechselt danach wie gewohnt;
   `/pfish debug` direkt nach dem Laden zeigt „Fish on/off swap: skipped (login/reload restore …)“
+  - ✅ VERIFIED 2026-11-29
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
