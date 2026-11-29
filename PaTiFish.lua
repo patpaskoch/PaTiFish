@@ -596,15 +596,22 @@ end
 -- Equips from addon code, out of combat only (equipping is not a protected action there): the player's own click on
 -- "Fish" in PaTiSuite or /pfish, exactly like the Weapons button. pcall: an odd client must not break the toggle.
 local equipItem = (C_Item and C_Item.EquipItemByName) or EquipItemByName
+local lastSwap = "none" -- /pfish debug: what the last Fish on/off swap did (owner 2026-11-29: the pole did not go on)
 local function swapForBar(shown)
-    if testMode or not equipItem then return false end
+    if testMode then return false end
+    if not equipItem then lastSwap = "no EquipItemByName in this client"; return false end
     local gear = readGear()
     local list = Logic.SwapForBar(gear, shown)
     if shown and #list > 0 then
         local saved = Logic.WeaponsToSave(gear)
         if saved then DB.weapons = saved end -- remembered first, as the Weapons button does
     end
-    for _, swap in ipairs(list) do pcall(equipItem, "item:" .. swap.item, swap.slot) end
+    lastSwap = #list == 0 and ("nothing to swap (" .. (shown and "on" or "off") .. ")") or ""
+    for _, swap in ipairs(list) do
+        local ok, err = pcall(equipItem, swap.item, swap.slot) -- the plain item ID: accepted by every client
+        lastSwap = lastSwap .. ("%d→%d %s "):format(swap.item, swap.slot, ok and "ok" or tostring(err))
+        if not ok then say("EQUIP_FAILED", tostring(err):sub(1, 120)) end -- never silent
+    end
     return #list > 0
 end
 
@@ -650,6 +657,8 @@ local function printDebug()
         ("Main hand %s (pole %s) · off hand %s · pole in bags %s · saved weapons %s"):format(tostring(current.main),
             tostring(current.mainIsPole), tostring(current.off), tostring(current.bagPole),
             DB.weapons and ("%s/%s"):format(tostring(DB.weapons.main), tostring(DB.weapons.off)) or "none"),
+        ("Fish on/off swap: %s · EquipItemByName %s"):format(lastSwap,
+            (C_Item and C_Item.EquipItemByName) and "C_Item" or (EquipItemByName and "global" or "missing")),
         ("Lure: best in bags %s · on the pole %s s"):format(bestLure and tostring(bestLure.item) or "none",
             tostring(lureLeft(current))),
         ("Interact key %s · %s %s · sound backup %s · combat %s"):format(tostring(interactKey()), SOFT_INTERACT,
