@@ -70,11 +70,15 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   funktionieren
   - ✅ VERIFIED 2026-11-21
   - Owner: auf der Testseite mit „Geht“ bestätigt.
-- [ ] PT-FISH-018 Mit PaTiAlerts (2026-11-21): auswerfen und nicht einholen → in den letzten 3 Sekunden erscheint in
+- [x] PT-FISH-018 Mit PaTiAlerts (2026-11-21): auswerfen und nicht einholen → in den letzten 3 Sekunden erscheint in
   PaTiAlerts „Angel läuft gleich aus – neu auswerfen“ (gelb, Quelle PaTiFish) mit 3 s / 2 s / 1 s; Wurf endet oder
   Fisch eingeholt → Zeile weg; neu auswerfen → kommt beim nächsten Ablauf wieder
-- [ ] PT-FISH-019 Einstellung „Rahmen blinkt …“ aus → auch in PaTiAlerts keine Zeile; `/pfish test` → nichts in
+  - ✅ VERIFIED 2026-11-29
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
+- [x] PT-FISH-019 Einstellung „Rahmen blinkt …“ aus → auch in PaTiAlerts keine Zeile; `/pfish test` → nichts in
   PaTiAlerts; ohne PaTiAlerts angeln → kein Lua-Fehler
+  - ✅ VERIFIED 2026-11-29
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
 
 ## Fänge
 - [x] PT-FISH-016 Angel anlegen: die Fang-Liste ist gleich offen, am linken Bildschirmrand; verschieben → bleibt nach
@@ -107,11 +111,13 @@ Regeln und Eintragen von Ergebnissen: [PaTiAdmin/docs/TESTING.md](https://github
   - ✅ VERIFIED 2026-11-25
   - Owner: „jetzt geht es“ (im Chat bestätigt).
 
-- [ ] PT-FISH-021 Neue Leiste (Owner 2026-11-25): Angel anlegen → oben breit „Auswerfen“, darunter drei Knöpfe:
+- [x] PT-FISH-021 Neue Leiste (Owner 2026-11-25): Angel anlegen → oben breit „Auswerfen“, darunter drei Knöpfe:
   „Waffen“, „Einholen“, „Köder“. Vor jedem Namen direkt sein Pfeil (hoch, links, runter, rechts), Pfeil und Name
   mittig im Knopf. Maus über „Einholen“ erklärt Pfeil runter; ein Klick darauf tut nichts. Kein Knopf „Fänge“ mehr. Pfeil links legt die Waffen wieder an. Einstellungen → Pfeiltasten aus → alle
   Pfeile verschwinden. ••• → „Fänge“ (oder `/pfish catches`) blendet die Fang-Liste ein und aus. Nichts abgeschnitten
   - MANUAL TEST REQUIRED
+  - ✅ VERIFIED 2026-11-29
+  - Owner: auf der Testseite mit „Geht“ bestätigt.
 
 - [x] PT-FISH-012 Fisch fangen → „Fänge“ zeigt ihn mit Anzahl; mehr fangen → Zahl steigt, meiste oben; bleibt nach
   `/reload`; volle Tasche (Fisch bleibt liegen) zählt nicht
