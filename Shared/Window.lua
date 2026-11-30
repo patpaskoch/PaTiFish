@@ -103,9 +103,17 @@ function Window:IsLocked()
     return self.db and self.db.locked or false
 end
 
+-- Owner 2026-11-07: locking or unlocking answers with a chat line, so the player knows it worked (the ••• menu
+-- closes at once and a locked window looks the same). Only on a real change: loading the saved state stays quiet.
+function UI.LockMessage(title, locked)
+    return ("|cff68caff%s:|r %s"):format(title, locked and UI.L.WINDOW_LOCKED or UI.L.WINDOW_UNLOCKED)
+end
+
 function Window:SetLocked(locked)
+    local changed = self.db ~= nil and (self.db.locked == true) ~= (locked == true)
     if self.db then self.db.locked = locked end
     self:PaintMenuButton()
+    if changed then print(UI.LockMessage(self.title:GetText() or "", locked)) end
 end
 
 -- getItems() returns popup items (see UI.ShowPopup); it runs on every open, so texts and states are current.
@@ -149,6 +157,38 @@ function Window:PaintMenuButton()
         icon:SetAlpha(usable and 1 or 0.35)
         if icon.kind == "COLLAPSE" then icon:PointChevron(item and item.text == "EXPAND") end
     end
+end
+
+-- Header icons stacked vertically just outside the window's right edge (owner 2026-11-21), for windows too narrow
+-- for title + icons (PaTiSocial). Gear on top. They get their own small background there; the hover check counts
+-- them as part of the window, so they stay while the mouse moves onto them. false = back into the header.
+function Window:SetHeaderIconsVertical(vertical)
+    local controls = self.headerControls
+    vertical = vertical == true
+    if not controls or controls.vertical == vertical then return end
+    controls.vertical = vertical
+    local size, gap, pad = controls.iconSize, controls.iconGap, UI.Spacing.SM
+    controls:ClearAllPoints()
+    if vertical then
+        controls:SetPoint("TOPLEFT", self, "TOPRIGHT", 0, 0)
+        controls:SetSize(size + 2 * pad, #controls.circles * (size + gap) - gap + 2 * pad)
+    else
+        controls:SetPoint("RIGHT", -pad, 0)
+        controls:SetSize(self:HeaderIconsWidth(), UI.Sizes.HeaderHeight)
+    end
+    controls.back:SetShown(vertical)
+    for index, icon in ipairs(controls.circles) do
+        icon:ClearAllPoints()
+        if vertical then icon:SetPoint("TOP", 0, -pad - (index - 1) * (size + gap))
+        else icon:SetPoint("LEFT", (index - 1) * (size + gap), 0) end
+    end
+end
+
+-- Width the icons need in the header row (to decide SetHeaderIconsVertical).
+function Window:HeaderIconsWidth()
+    local controls = self.headerControls
+    if not controls then return 0 end
+    return #controls.circles * (controls.iconSize + controls.iconGap) - controls.iconGap
 end
 
 -- Icon drawing from plain bars (WHITE8X8, rotated) and a disc: no texture files needed, any theme colour.
@@ -264,6 +304,11 @@ function UI.CreateWindow(name, title, width, height)
     local controls = CreateFrame("Frame", nil, header)
     controls:SetPoint("RIGHT", -UI.Spacing.SM, 0)
     controls:SetSize(3 * ICON + 2 * ICON_GAP, UI.Sizes.HeaderHeight)
+    controls.iconSize, controls.iconGap = ICON, ICON_GAP
+    controls.back = controls:CreateTexture(nil, "BACKGROUND") -- only while vertical (outside the window)
+    controls.back:SetAllPoints()
+    UI.Paint(controls.back, "SetColorTexture", "Background")
+    controls.back:Hide()
     controls.circles = {}
     local specs = {
         { kind = "MENU", tip = "MORE", draw = drawGear },
@@ -308,7 +353,8 @@ function UI.CreateWindow(name, title, width, height)
         since = since + elapsed
         if since < HOVER_CHECK then return end
         since = 0
-        local over = window:IsMouseOver() or false
+        local over = window:IsMouseOver() or (controls.vertical and controls:IsShown() and controls:IsMouseOver())
+            or false
         if over ~= window.hovered then
             window.hovered = over
             window:PaintMenuButton()
